@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Start Workflow</title>
+</head>
+<body>
+  <h2>Trigger n8n Workflow</h2>
+
+  <!-- Dropdown for name -->
+  <select id="username">
+    <option value="">-- Select your name --</option>
+    <option value="Thilakaraj">Thilakaraj</option>
+    <option value="Roshan">Roshan</option>
+    <option value="Siva">Siva</option>
+    <option value="Suriya">Suriya</option>
+    <option value="Suvathi">Suvathi</option>
+    <option value="Muthu">Muthu</option>
+    <option value="Keerthana">Keerthana</option>
+    <option value="Easwaran">Easwaran</option>
+    <option value="Arun">Arun</option>
+    <option value="Thilaga">Thilaga</option>
+    <option value="kiruthiga">kiruthiga</option>
+    <option value="Sarathi">Sarathi</option>
+    <option value="snegaga">snegaga</option>
+    <option value="sasikalaa-M">sasikalaa-M</option>
+    <option value="sathya">sathya</option>
+    <option value="stonebrave">stonebrave</option>
+  </select>
+
+  <button id="start-btn">Start</button>
+
+  <script>
+    document.getElementById('start-btn').addEventListener('click', async () => {
+      const name = document.getElementById('username').value.trim();
+
+      if (!name) {
+        alert('Please select your name first!');
+        return;
+      }
+
+      try {
+        const response = await fetch('https://n8n.urlfactory.website/webhook/start', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ name }) // or {username: name} if n8n expects that
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`Workflow trigger failed: ${response.status} – ${errorText}`);
+        }
+
+        const data = await response.json();
+        console.log('Workflow response:', data);
+        alert('Workflow started successfully for ' + name);
+      } catch (err) {
+        console.error(err);
+        alert('Error starting workflow: ' + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
